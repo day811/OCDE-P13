@@ -95,7 +95,7 @@ L'application repose sur une **architecture micro-services conteneurisée** dép
    ┌─────▼──────┐  ┌────────────────▼──┐  ┌─────────────┐
    │ Azure AI   │  │  Azure OpenAI     │  │ Azure Blob  │
    │ Search     │  │  GPT-4o           │  │ Storage     │
-   │ (93k+ docs)│  │  text-embed-3-sm  │  │ Bronze/     │
+   │ (190k docs)│  │  text-embed-3-sm  │  │ Bronze/     │
    └────────────┘  └───────────────────┘  │ Silver/Gold │
                                           └─────────────┘
    ┌──────────────┐  ┌─────────────────┐
@@ -152,7 +152,7 @@ OpenAgenda API
 │  Azure   │     │  Azure   │     │  Azure   │
 │  Blob    │     │  Blob    │     │ AI Search│
 │ Raw JSON │     │Validated │     │  Index   │
-│ ~3 Go    │     │  JSONL   │     │ 93k docs │
+│ ~3 Go    │     │  JSONL   │     │190k docs │
 │250k evts │     │ Pydantic │     │ + embed. │
 └──────────┘     └──────────┘     └──────────┘
     Source          EventProcessor    SeekEngine
@@ -453,7 +453,7 @@ ORDER BY created_at;
 | Service Azure | Configuration | Coût mensuel estimé |
 |---|---|---|
 | Azure OpenAI (GPT-4o + text-embedding-3-small) | Usage | ~15–30 € |
-| Azure AI Search | Basic tier, 1 réplica, 93k documents | ~75 € |
+| Azure AI Search | Basic tier, 1 réplica, 190k documents | ~75 € |
 | Azure Container Apps | 3 services, scale-to-zero | ~5–10 € |
 | Azure Container Registry | Basic SKU | ~5 € |
 | Azure Cosmos DB | Serverless | ~3–5 € |
